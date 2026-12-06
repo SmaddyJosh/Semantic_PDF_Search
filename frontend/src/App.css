@@ -72,6 +72,26 @@
   color: #ef4444;
 }
 
+.answer-card {
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  margin-bottom: 24px;
+}
+
+.answer-header {
+  margin-bottom: 10px;
+}
+
+.answer-text {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
 .results {
   display: flex;
   flex-direction: column;

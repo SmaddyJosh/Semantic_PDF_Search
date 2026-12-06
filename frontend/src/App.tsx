@@ -10,6 +10,7 @@ interface SearchResult {
 
 interface SearchResponse {
   query: string
+  answer?: string
   results: SearchResult[]
 }
 
@@ -17,6 +18,7 @@ const API_URL = 'http://localhost:8000'
 
 function App() {
   const [query, setQuery] = useState('')
+  const [answer, setAnswer] = useState<string | null>(null)
   const [results, setResults] = useState<SearchResult[]>([])
   const [searchedQuery, setSearchedQuery] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -34,7 +36,7 @@ function App() {
     setError(null)
 
     try {
-      const response = await fetch(`${API_URL}/search`, {
+      const response = await fetch(`${API_URL}/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: trimmed }),
@@ -46,9 +48,11 @@ function App() {
       }
 
       const data: SearchResponse = await response.json()
+      setAnswer(data.answer ?? null)
       setResults(data.results)
       setSearchedQuery(data.query)
     } catch (err) {
+      setAnswer(null)
       setResults([])
       setError(
         err instanceof Error
@@ -89,7 +93,16 @@ function App() {
         </div>
       )}
 
-      {searchedQuery && !loading && !error && results.length === 0 && (
+      {answer && !loading && !error && (
+        <section className="answer-card" aria-label="Gemini answer">
+          <div className="answer-header">
+            <span className="badge">Gemini Answer</span>
+          </div>
+          <p className="answer-text">{answer}</p>
+        </section>
+      )}
+
+      {searchedQuery && !loading && !error && results.length === 0 && !answer && (
         <div className="status">No matching passages found for "{searchedQuery}".</div>
       )}
 
